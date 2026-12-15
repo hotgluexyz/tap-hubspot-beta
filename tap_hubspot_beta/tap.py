@@ -10,7 +10,7 @@ from hotglue_singer_sdk import Stream, Tap
 from hotglue_singer_sdk import typing as th
 from hotglue_singer_sdk.exceptions import FatalAPIError
 from hotglue_etl_exceptions import InvalidCredentialsError
-from tap_hubspot_beta.client_base import TapHubspotDailyAPIQuotaExceededException
+from tap_hubspot_beta.client_base import TapHubspotDailyAPIQuotaExceededException, hubspotStream
 
 from tap_hubspot_beta.auth import OAuth2Authenticator
 from tap_hubspot_beta.utils import can_read_property_values, resolve_oauth_scopes
@@ -317,6 +317,14 @@ class Taphubspot(Tap):
     legacy_streams_mapping = {}
     associations_metadata = {}
     custom_objects_streams = set()
+
+    @staticmethod
+    def get_request_context() -> dict:
+        """Return the HubSpot API origin and bearer token template."""
+        return {
+            "base_url": hubspotStream.url_base.rstrip("/"),
+            "headers": {"Authorization": "Bearer {auth.access_token}"},
+        }
 
     @classmethod
     def access_token_support(cls, connector=None):
