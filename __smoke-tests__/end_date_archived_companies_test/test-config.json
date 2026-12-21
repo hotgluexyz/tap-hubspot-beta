@@ -1,0 +1,11 @@
+{
+  "include_streams": [
+    "CompaniesStream",
+    "ArchivedCompaniesStream"
+  ],
+  "preserve_keys": [
+    "archivedAt",
+    "archived",
+    "updatedAt"
+  ]
+}

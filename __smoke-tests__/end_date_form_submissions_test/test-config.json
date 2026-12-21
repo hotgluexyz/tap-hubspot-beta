@@ -1,0 +1,12 @@
+{
+  "include_streams": [
+    "FormsStream",
+    "FormSubmissionsStream"
+  ],
+  "preserve_keys": [
+    "submittedAt"
+  ],
+  "preserve_values": [
+    "FORM_TYPE_NOT_ALLOWED"
+  ]
+}

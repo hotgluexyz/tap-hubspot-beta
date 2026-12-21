@@ -1,0 +1,364 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: https://api.hubapi.com/marketing/v3/forms/?limit=100&formTypes=all
+  response:
+    body:
+      string: '{"results": [{"id": "50540093-d0e9-45c2-9649-77dca81b150d", "name":
+        "Fake-Donna Watson", "formType": "-Fallback-scrubbed-uhDAYMQUpWkb", "createdAt":
+        "2023-01-24T17:23:06.879Z", "updatedAt": "2023-01-24T17:23:06.879Z", "archived":
+        true}, {"id": "632f826e-1d30-4e33-ad25-8ccb3eae72ea", "name": "Fake-Christina
+        Logan", "createdAt": "1982-10-24T18:52:33.480Z", "updatedAt": "2009-09-29T18:33:01.651Z",
+        "archived": true, "fieldGroups": [{"groupType": "-Fallback-scrubbed-aHhAmbshYIVmZ",
+        "richTextType": "-Fallback-scrubbed-fyDf", "fields": [{"objectTypeId": "-Fallback-scrubbed-xUS",
+        "name": "Fake-Christine Harrison", "label": "-Fallback-scrubbed-joeUpHmKbC",
+        "required": true, "hidden": true, "fieldType": "-Fallback-scrubbed-yBycLcpieRizOltT"},
+        {"objectTypeId": "-Fallback-scrubbed-xUS", "name": "Fake-Lee Flores", "label":
+        "-Fallback-scrubbed-gDnmtVjDN", "required": true, "hidden": true, "fieldType":
+        "-Fallback-scrubbed-yBycLcpieRizOltT"}, {"objectTypeId": "-Fallback-scrubbed-xUS",
+        "name": "Fake-Manuel Reeves", "label": "-Fallback-scrubbed-SxZMT", "required":
+        true, "hidden": true, "validation": {"blockedEmailDomains": [], "useDefaultBlockList":
+        true}, "fieldType": "Fake-Manuel Reeves"}]}], "configuration": {"language":
+        "-Fallback-scrubbed-eO", "cloneable": true, "postSubmitAction": {"type": "-Fallback-scrubbed-DbMOSqtYV",
+        "value": ""}, "editable": true, "archivable": true, "recaptchaEnabled": true,
+        "notifyContactOwner": true, "notifyRecipients": ["4370"], "createNewContactForNewEmail":
+        true, "prePopulateKnownValues": true, "allowLinkToResetKnownValues": true,
+        "embedType": "-Fallback-scrubbed-HK"}, "displayOptions": {"renderRawHtml":
+        true, "theme": "-Fallback-scrubbed-aMtnMORmSNWOo", "submitButtonText": "",
+        "style": {"fontFamily": "-Fallback-scrubbed-fKfgSeuDbqqqLoPpTHUqXYAYTZPE",
+        "backgroundWidth": "-Fallback-scrubbed-qNDz", "labelTextColor": "-Fallback-scrubbed-EnmikTb",
+        "labelTextSize": "-Fallback-scrubbed-JPnQ", "helpTextColor": "-Fallback-scrubbed-JTcpERU",
+        "helpTextSize": "-Fallback-scrubbed-JPnQ", "legalConsentTextColor": "-Fallback-scrubbed-EnmikTb",
+        "legalConsentTextSize": "-Fallback-scrubbed-bpbf", "submitColor": "-Fallback-scrubbed-YvzUoZm",
+        "submitAlignment": "-Fallback-scrubbed-xQST", "submitFontColor": "-Fallback-scrubbed-eCyivDu",
+        "submitSize": "-Fallback-scrubbed-SpJT"}, "cssClass": null}, "legalConsentOptions":
+        {"type": "-Fallback-scrubbed-Plnf"}, "formType": "-Fallback-scrubbed-EzsEZvn"},
+        {"id": "ba807703-1219-448d-9d7c-6dc9258adb7b", "name": "Fake-Christine Garcia",
+        "createdAt": "2015-07-08T02:09:00.850Z", "updatedAt": "2015-07-08T02:09:00.850Z",
+        "archived": true, "fieldGroups": [{"groupType": "-Fallback-scrubbed-aHhAmbshYIVmZ",
+        "richTextType": "-Fallback-scrubbed-fyDf", "fields": [{"objectTypeId": "-Fallback-scrubbed-xUS",
+        "name": "Fake-Manuel Reeves", "label": "-Fallback-scrubbed-SxZMT", "required":
+        true, "hidden": true, "validation": {"blockedEmailDomains": [], "useDefaultBlockList":
+        true}, "fieldType": "Fake-Manuel Reeves"}, {"objectTypeId": "-Fallback-scrubbed-mSU",
+        "name": "Fake-Timothy Ellis", "label": "-Fallback-scrubbed-OiNrVKnproL", "required":
+        true, "hidden": true, "fieldType": "-Fallback-scrubbed-yBycLcpieRizOltT"},
+        {"objectTypeId": "-Fallback-scrubbed-mSU", "name": "Fake-Martin Mckenzie",
+        "label": "-Fallback-scrubbed-KzeOPOFvaUAfkwgAhk", "required": true, "hidden":
+        true, "fieldType": "-Fallback-scrubbed-qMBDOMIhPkZpQtp"}]}], "configuration":
+        {"language": "-Fallback-scrubbed-eO", "cloneable": true, "postSubmitAction":
+        {"type": "-Fallback-scrubbed-DbMOSqtYV", "value": ""}, "editable": true, "archivable":
+        true, "recaptchaEnabled": true, "notifyContactOwner": true, "notifyRecipients":
+        ["4370"], "createNewContactForNewEmail": true, "prePopulateKnownValues": true,
+        "allowLinkToResetKnownValues": true, "embedType": "-Fallback-scrubbed-HK"},
+        "displayOptions": {"renderRawHtml": true, "theme": "-Fallback-scrubbed-aMtnMORmSNWOo",
+        "submitButtonText": "", "style": {"fontFamily": "-Fallback-scrubbed-fKfgSeuDbqqqLoPpTHUqXYAYTZPE",
+        "backgroundWidth": "-Fallback-scrubbed-qNDz", "labelTextColor": "-Fallback-scrubbed-EnmikTb",
+        "labelTextSize": "-Fallback-scrubbed-JPnQ", "helpTextColor": "-Fallback-scrubbed-JTcpERU",
+        "helpTextSize": "-Fallback-scrubbed-JPnQ", "legalConsentTextColor": "-Fallback-scrubbed-EnmikTb",
+        "legalConsentTextSize": "-Fallback-scrubbed-bpbf", "submitColor": "-Fallback-scrubbed-YvzUoZm",
+        "submitAlignment": "-Fallback-scrubbed-xQST", "submitFontColor": "-Fallback-scrubbed-eCyivDu",
+        "submitSize": "-Fallback-scrubbed-SpJT"}, "cssClass": null}, "legalConsentOptions":
+        {"type": "-Fallback-scrubbed-Plnf"}, "formType": "-Fallback-scrubbed-EzsEZvn"}]}'
+    headers:
+      CF-Cache-Status:
+      - DYNAMIC
+      CF-Ray:
+      - a6d8f62af829f200-GRU
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Mon, 21 Dec 2026 18:31:04 GMT
+      Nel:
+      - '{"report_to":"cf-nel","success_fraction":0.01,"max_age":604800}'
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Vary:
+      - origin, accept-encoding
+      access-control-allow-credentials:
+      - 'false'
+      content-length:
+      - '4645'
+      x-content-type-options:
+      - nosniff
+      x-hubspot-correlation-id:
+      - 01a299df-1734-7f37-9776-ed77434fa281
+      x-hubspot-ratelimit-interval-milliseconds:
+      - '10000'
+      x-hubspot-ratelimit-max:
+      - '110'
+      x-hubspot-ratelimit-remaining:
+      - '108'
+      x-hubspot-ratelimit-secondly:
+      - '11'
+      x-hubspot-ratelimit-secondly-remaining:
+      - '10'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: https://api.hubapi.com//form-integrations/v1/submissions/forms/50540093-d0e9-45c2-9649-77dca81b150d?limit=50
+  response:
+    body:
+      string: '{"message": "-Fallback-scrubbed-LqnQrliqIIIPwvlmDBJnHUisRXMJcPyBxTzugsbfbxKC",
+        "errorType": "FORM_TYPE_NOT_ALLOWED", "correlationId": "-Fallback-scrubbed-TuqjEQbOWlJfAowDehEcrMwlnyRrSspsZJDP"}'
+    headers:
+      CF-Cache-Status:
+      - DYNAMIC
+      CF-Ray:
+      - a6d8f62cba3e23b4-GRU
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '192'
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Mon, 21 Dec 2026 18:31:04 GMT
+      Nel:
+      - '{"report_to":"cf-nel","success_fraction":0.01,"max_age":604800}'
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Vary:
+      - origin
+      access-control-allow-credentials:
+      - 'false'
+      x-content-type-options:
+      - nosniff
+      x-hubspot-correlation-id:
+      - 01a299df-184a-74c5-a59f-5990772a144d
+      x-hubspot-ratelimit-interval-milliseconds:
+      - '10000'
+      x-hubspot-ratelimit-max:
+      - '110'
+      x-hubspot-ratelimit-remaining:
+      - '107'
+      x-hubspot-ratelimit-secondly:
+      - '11'
+      x-hubspot-ratelimit-secondly-remaining:
+      - '10'
+    status:
+      code: 400
+      message: Bad Request
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Cookie:
+      - __cf_bm=0R2TfVXn4O07144zS7tOS2RQ71ADlHXQkagZ5QPj8kw-1797877864.4410217-1.0.1.1-7ix1lZktSDNkqucYDerBI5HWci4fJjsdSfzi2LUFkHBHuOlk_E3f9DGsyZgH0xjjgnhy.EfYrPe54NXDjdstt0_QVPtOOBxFmv1CPB3JPP7Vl16Eans2qujFodz5p1Ga
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: https://api.hubapi.com//form-integrations/v1/submissions/forms/632f826e-1d30-4e33-ad25-8ccb3eae72ea?limit=50
+  response:
+    body:
+      string: '{"results": [{"conversionId": "-Fallback-scrubbed-ErTCrjDYaSIdRKEYmEUgJWtGHwCFXVlOgHVg",
+        "submittedAt": 1786716819025, "values": [{"name": "Fake-Christine Harrison",
+        "value": "-Fallback-scrubbed-lWjPG", "objectTypeId": "-Fallback-scrubbed-xUS"},
+        {"name": "Fake-Lee Flores", "value": "-Fallback-scrubbed-Mwl", "objectTypeId":
+        "-Fallback-scrubbed-xUS"}, {"name": "Fake-Manuel Reeves", "value": "-Fallback-scrubbed-QESMGktAEgiNpeeAkPV",
+        "objectTypeId": "-Fallback-scrubbed-xUS"}], "pageUrl": "-Fallback-scrubbed-bEvBTrUPvpDyWWnYjZRvCywruTgrLjCoViSwRrSkJaekkHesfeolUK"},
+        {"conversionId": "-Fallback-scrubbed-PXbjlJKOsQsyGFOPmNdNIZuonZYYWBCaPuSR",
+        "submittedAt": 1786716813898, "values": [{"name": "Fake-Christine Harrison",
+        "value": "-Fallback-scrubbed-lWjPG", "objectTypeId": "-Fallback-scrubbed-xUS"},
+        {"name": "Fake-Lee Flores", "value": "-Fallback-scrubbed-Mwl", "objectTypeId":
+        "-Fallback-scrubbed-xUS"}, {"name": "Fake-Manuel Reeves", "value": "-Fallback-scrubbed-QFMOfNxyKdyJkpNBMy",
+        "objectTypeId": "-Fallback-scrubbed-xUS"}], "pageUrl": "-Fallback-scrubbed-bEvBTrUPvpDyWWnYjZRvCywruTgrLjCoViSwRrSkJaekkHesfeolUK"},
+        {"conversionId": "-Fallback-scrubbed-rhoCZsRUsULSUfqsZJAgHtzmaAAActQEebDu",
+        "submittedAt": 1786716802882, "values": [{"name": "Fake-Christine Harrison",
+        "value": "-Fallback-scrubbed-lWjPG", "objectTypeId": "-Fallback-scrubbed-xUS"},
+        {"name": "Fake-Lee Flores", "value": "-Fallback-scrubbed-Mwl", "objectTypeId":
+        "-Fallback-scrubbed-xUS"}, {"name": "Fake-Manuel Reeves", "value": "-Fallback-scrubbed-vEnDfQUZeeEiwcSbvV",
+        "objectTypeId": "-Fallback-scrubbed-xUS"}], "pageUrl": "-Fallback-scrubbed-bEvBTrUPvpDyWWnYjZRvCywruTgrLjCoViSwRrSkJaekkHesfeolUK"},
+        {"conversionId": "-Fallback-scrubbed-iYMKjPrRLkpwLTbUHfZkFGeVGBXDnghkFRKi",
+        "submittedAt": 1786716795525, "values": [{"name": "Fake-Christine Harrison",
+        "value": "-Fallback-scrubbed-lWjPG", "objectTypeId": "-Fallback-scrubbed-xUS"},
+        {"name": "Fake-Lee Flores", "value": "-Fallback-scrubbed-Mwl", "objectTypeId":
+        "-Fallback-scrubbed-xUS"}, {"name": "Fake-Manuel Reeves", "value": "-Fallback-scrubbed-FZRzNgbaXMeAGZVrGK",
+        "objectTypeId": "-Fallback-scrubbed-xUS"}], "pageUrl": "-Fallback-scrubbed-bEvBTrUPvpDyWWnYjZRvCywruTgrLjCoViSwRrSkJaekkHesfeolUK"},
+        {"conversionId": "-Fallback-scrubbed-xvVzhsbsxdUUNQkhErWaWfBqqulmpZkxjXMU",
+        "submittedAt": 1786716789224, "values": [{"name": "Fake-Christine Harrison",
+        "value": "-Fallback-scrubbed-lWjPG", "objectTypeId": "-Fallback-scrubbed-xUS"},
+        {"name": "Fake-Lee Flores", "value": "-Fallback-scrubbed-Mwl", "objectTypeId":
+        "-Fallback-scrubbed-xUS"}, {"name": "Fake-Manuel Reeves", "value": "-Fallback-scrubbed-KIeZIJSUEjNErRGmpU",
+        "objectTypeId": "-Fallback-scrubbed-xUS"}], "pageUrl": "-Fallback-scrubbed-bEvBTrUPvpDyWWnYjZRvCywruTgrLjCoViSwRrSkJaekkHesfeolUK"},
+        {"conversionId": "-Fallback-scrubbed-IBcexKDTTzXQQokCKbfSduEJaEKXumQubQJu",
+        "submittedAt": 1786716783211, "values": [{"name": "Fake-Christine Harrison",
+        "value": "-Fallback-scrubbed-lWjPG", "objectTypeId": "-Fallback-scrubbed-xUS"},
+        {"name": "Fake-Lee Flores", "value": "-Fallback-scrubbed-Mwl", "objectTypeId":
+        "-Fallback-scrubbed-xUS"}, {"name": "Fake-Manuel Reeves", "value": "-Fallback-scrubbed-KIeZIJSUEjNErRGmpU",
+        "objectTypeId": "-Fallback-scrubbed-xUS"}], "pageUrl": "-Fallback-scrubbed-bEvBTrUPvpDyWWnYjZRvCywruTgrLjCoViSwRrSkJaekkHesfeolUK"},
+        {"conversionId": "-Fallback-scrubbed-RFIRCEvQeXyPInkJbwECoZEBrzjjVyevRYNO",
+        "submittedAt": 1786716776910, "values": [{"name": "Fake-Christine Harrison",
+        "value": "-Fallback-scrubbed-lWjPG", "objectTypeId": "-Fallback-scrubbed-xUS"},
+        {"name": "Fake-Lee Flores", "value": "-Fallback-scrubbed-Mwl", "objectTypeId":
+        "-Fallback-scrubbed-xUS"}, {"name": "Fake-Manuel Reeves", "value": "-Fallback-scrubbed-BTrUWIFaYsTPhlCWsG",
+        "objectTypeId": "-Fallback-scrubbed-xUS"}], "pageUrl": "-Fallback-scrubbed-bEvBTrUPvpDyWWnYjZRvCywruTgrLjCoViSwRrSkJaekkHesfeolUK"},
+        {"conversionId": "-Fallback-scrubbed-KoutwdjjyBswtRSsiRjGUMtZSnkPKsqrqkrb",
+        "submittedAt": 1786716769680, "values": [{"name": "Fake-Christine Harrison",
+        "value": "-Fallback-scrubbed-lWjPG", "objectTypeId": "-Fallback-scrubbed-xUS"},
+        {"name": "Fake-Lee Flores", "value": "-Fallback-scrubbed-Mwl", "objectTypeId":
+        "-Fallback-scrubbed-xUS"}, {"name": "Fake-Manuel Reeves", "value": "-Fallback-scrubbed-bvjXlrmANCJAqfijBX",
+        "objectTypeId": "-Fallback-scrubbed-xUS"}], "pageUrl": "-Fallback-scrubbed-bEvBTrUPvpDyWWnYjZRvCywruTgrLjCoViSwRrSkJaekkHesfeolUK"},
+        {"conversionId": "-Fallback-scrubbed-xdNoMDmAHfEwykPGTlWHAKlktQAvzKQLZuyz",
+        "submittedAt": 1786716762001, "values": [{"name": "Fake-Christine Harrison",
+        "value": "-Fallback-scrubbed-lWjPG", "objectTypeId": "-Fallback-scrubbed-xUS"},
+        {"name": "Fake-Lee Flores", "value": "-Fallback-scrubbed-Mwl", "objectTypeId":
+        "-Fallback-scrubbed-xUS"}, {"name": "Fake-Manuel Reeves", "value": "-Fallback-scrubbed-uKXDnGziRhCQolvbeG",
+        "objectTypeId": "-Fallback-scrubbed-xUS"}], "pageUrl": "-Fallback-scrubbed-bEvBTrUPvpDyWWnYjZRvCywruTgrLjCoViSwRrSkJaekkHesfeolUK"},
+        {"conversionId": "-Fallback-scrubbed-ftwfcltNBjubfrqQaRidItZPeORvkPUcorGo",
+        "submittedAt": 1786716749645, "values": [{"name": "Fake-Christine Harrison",
+        "value": "-Fallback-scrubbed-lWjPG", "objectTypeId": "-Fallback-scrubbed-xUS"},
+        {"name": "Fake-Lee Flores", "value": "-Fallback-scrubbed-Mwl", "objectTypeId":
+        "-Fallback-scrubbed-xUS"}, {"name": "Fake-Manuel Reeves", "value": "-Fallback-scrubbed-CRmlUmWALWDXTwdijA",
+        "objectTypeId": "-Fallback-scrubbed-xUS"}], "pageUrl": "-Fallback-scrubbed-bEvBTrUPvpDyWWnYjZRvCywruTgrLjCoViSwRrSkJaekkHesfeolUK"},
+        {"conversionId": "-Fallback-scrubbed-cfWvdUzrOZbHiYAZSvuktslQVmpdJUUkbWRi",
+        "submittedAt": 1778074395134, "values": [{"name": "Fake-Christine Harrison",
+        "value": "-Fallback-scrubbed-PVFGUHGwYY", "objectTypeId": "-Fallback-scrubbed-xUS"},
+        {"name": "Fake-Lee Flores", "value": "-Fallback-scrubbed-PVFGUHGwYY", "objectTypeId":
+        "-Fallback-scrubbed-xUS"}, {"name": "Fake-Manuel Reeves", "value": "-Fallback-scrubbed-PVFGUHGwYY",
+        "objectTypeId": "-Fallback-scrubbed-xUS"}], "pageUrl": null}, {"conversionId":
+        "-Fallback-scrubbed-IUEhIJukCkBVEIXgxUnLzPRHltEWbqhcfSCx", "submittedAt":
+        1778014736376, "values": [{"name": "Fake-Christine Harrison", "value": "-Fallback-scrubbed-LateKM",
+        "objectTypeId": "-Fallback-scrubbed-xUS"}, {"name": "Fake-Lee Flores", "value":
+        "-Fallback-scrubbed-aoQBvsN", "objectTypeId": "-Fallback-scrubbed-xUS"}, {"name":
+        "Fake-Manuel Reeves", "value": "-Fallback-scrubbed-pVQRdZocGkxQYvGwc", "objectTypeId":
+        "-Fallback-scrubbed-xUS"}], "pageUrl": "-Fallback-scrubbed-ZIBtlEeoymbqMtvVIfDpKBfqDaKGvPsDPVHQMmxCHHYtZnUvyBAOvCi"}]}'
+    headers:
+      CF-Cache-Status:
+      - DYNAMIC
+      CF-Ray:
+      - a6d8f62e6991fa89-GRU
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Mon, 21 Dec 2026 18:31:04 GMT
+      Nel:
+      - '{"report_to":"cf-nel","success_fraction":0.01,"max_age":604800}'
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Vary:
+      - origin, accept-encoding
+      access-control-allow-credentials:
+      - 'false'
+      content-length:
+      - '6588'
+      x-content-type-options:
+      - nosniff
+      x-hubspot-correlation-id:
+      - 01a299df-1966-7d9a-830f-a1e9163fa263
+      x-hubspot-ratelimit-interval-milliseconds:
+      - '10000'
+      x-hubspot-ratelimit-max:
+      - '110'
+      x-hubspot-ratelimit-remaining:
+      - '106'
+      x-hubspot-ratelimit-secondly:
+      - '11'
+      x-hubspot-ratelimit-secondly-remaining:
+      - '10'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Cookie:
+      - __cf_bm=0R2TfVXn4O07144zS7tOS2RQ71ADlHXQkagZ5QPj8kw-1797877864.4410217-1.0.1.1-7ix1lZktSDNkqucYDerBI5HWci4fJjsdSfzi2LUFkHBHuOlk_E3f9DGsyZgH0xjjgnhy.EfYrPe54NXDjdstt0_QVPtOOBxFmv1CPB3JPP7Vl16Eans2qujFodz5p1Ga
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: https://api.hubapi.com//form-integrations/v1/submissions/forms/ba807703-1219-448d-9d7c-6dc9258adb7b?limit=50
+  response:
+    body:
+      string: '{"results": []}'
+    headers:
+      CF-Cache-Status:
+      - DYNAMIC
+      CF-Ray:
+      - a6d8f6305db0f243-GRU
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '15'
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Mon, 21 Dec 2026 18:31:05 GMT
+      Nel:
+      - '{"report_to":"cf-nel","success_fraction":0.01,"max_age":604800}'
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Vary:
+      - origin
+      access-control-allow-credentials:
+      - 'false'
+      x-content-type-options:
+      - nosniff
+      x-hubspot-correlation-id:
+      - 01a299df-1a8e-7976-8abf-ec45b4b27272
+      x-hubspot-ratelimit-interval-milliseconds:
+      - '10000'
+      x-hubspot-ratelimit-max:
+      - '110'
+      x-hubspot-ratelimit-remaining:
+      - '105'
+      x-hubspot-ratelimit-secondly:
+      - '11'
+      x-hubspot-ratelimit-secondly-remaining:
+      - '10'
+    status:
+      code: 200
+      message: OK
+version: 1
