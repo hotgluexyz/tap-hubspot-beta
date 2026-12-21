@@ -34,6 +34,24 @@ from hotglue_singer_sdk.helpers._state import (
 )
 import calendar
 
+
+def _parse_end_date(config) -> Optional[datetime]:
+    end_date = config.get("end_date")
+    return parse(end_date) if end_date else None
+
+
+def _normalize_timestamp(value) -> Optional[datetime]:
+    """Make record timestamps timezone-aware for comparison."""
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        # The base client's millisecond fallback returns naive UTC datetimes.
+        return value if value.tzinfo is not None else value.replace(tzinfo=pytz.UTC)
+    if isinstance(value, str) and not value.isdigit():
+        return parse(value)
+    return datetime.fromtimestamp(int(value) / 1000, tz=pytz.UTC)
+
+
 class AccountStream(hubspotV1Stream):
     """Account Stream"""
 
@@ -701,26 +719,16 @@ class FormSubmissionsStream(hubspotV1PagingStream):
             return
         super().sync(context)
 
-    def _submitted_at_dt(self, value):
-        """Normalize API ms timestamps and datetimes for bookmark comparison."""
-        if isinstance(value, datetime):
-            dt = value
-        else:
-            try:
-                dt = parse(value)
-            except Exception:
-                dt = datetime.fromtimestamp(int(value) / 1000, tz=pytz.UTC)
-        if getattr(dt, "tzinfo", None) is not None:
-            return dt.astimezone(pytz.UTC).replace(tzinfo=None)
-        return dt
-
     def request_records(self, context: Optional[dict]) -> Iterable[dict]:
         """Keep submissions after the bookmark and through the inclusive end date."""
         bookmark = self.get_starting_timestamp(context)
-        bookmark_dt = self._submitted_at_dt(bookmark) if bookmark else None
-        end_date = self.config.get("end_date")
-        end_dt = self._submitted_at_dt(end_date) if end_date else None
-        if bookmark_dt and end_dt and bookmark_dt >= end_dt:
+        end_date = _parse_end_date(self.config)
+        if bookmark and end_date and bookmark >= end_date:
+            self.logger.info(
+                "Skipping submissions for form %s because the starting timestamp %s "
+                "is at or after end_date %s.",
+                (context or {}).get("form_id"), bookmark, end_date,
+            )
             return
         next_page_token: Any = None
         finished = False
@@ -737,14 +745,14 @@ class FormSubmissionsStream(hubspotV1PagingStream):
 
             for row in parsed_response:
                 submitted_at = row.get(self.replication_key)
-                if end_dt and submitted_at is None:
+                if end_date and submitted_at is None:
                     continue
-                if submitted_at is not None and (bookmark_dt or end_dt):
-                    submitted_dt = self._submitted_at_dt(submitted_at)
+                if submitted_at is not None and (bookmark or end_date):
+                    submitted_dt = _normalize_timestamp(submitted_at)
                     # Newest first: skip newer rows, but only stop at the bookmark.
-                    if end_dt and submitted_dt > end_dt:
+                    if end_date and submitted_dt > end_date:
                         continue
-                    if bookmark_dt and submitted_dt <= bookmark_dt:
+                    if bookmark and submitted_dt <= bookmark:
                         return
                 yield row
 
@@ -1151,8 +1159,7 @@ class ArchivedStream(hubspotV3Stream):
 
     @cached_property
     def archive_end_date(self):
-        end_date = self.config.get("end_date")
-        return parse(end_date) if end_date else None
+        return _parse_end_date(self.config)
 
     def post_process(self, row, context):
         canonical_id = row.pop("id", None)
@@ -1167,15 +1174,11 @@ class ArchivedStream(hubspotV3Stream):
         if not bookmark and not self.archive_end_date:
             return row
 
-        archived_at = row.get("archivedAt")
+        archived_at = _normalize_timestamp(row.get("archivedAt"))
         if archived_at is None:
             return None
-        if archived_at.tzinfo is None:
-            archived_at = archived_at.replace(tzinfo=pytz.UTC)
         if self.archive_end_date and archived_at > self.archive_end_date:
             return None
-        if bookmark and bookmark.tzinfo is None:
-            bookmark = bookmark.replace(tzinfo=pytz.UTC)
         if bookmark and archived_at <= bookmark:
             return None
         return row
