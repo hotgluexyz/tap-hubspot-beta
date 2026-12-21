@@ -1174,9 +1174,7 @@ class ArchivedStream(hubspotV3Stream):
         if not bookmark and not self.archive_end_date:
             return row
 
-        archived_at = _normalize_timestamp(row.get("archivedAt"))
-        if archived_at is None:
-            return None
+        archived_at = row["archivedAt"]
         if self.archive_end_date and archived_at > self.archive_end_date:
             return None
         if bookmark and archived_at <= bookmark:
