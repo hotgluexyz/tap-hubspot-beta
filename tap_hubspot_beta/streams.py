@@ -715,9 +715,13 @@ class FormSubmissionsStream(hubspotV1PagingStream):
         return dt
 
     def request_records(self, context: Optional[dict]) -> Iterable[dict]:
-        """Client-side submittedAt: results are newest-first, stop at bookmark."""
+        """Keep submissions after the bookmark and through the inclusive end date."""
         bookmark = self.get_starting_timestamp(context)
         bookmark_dt = self._submitted_at_dt(bookmark) if bookmark else None
+        end_date = self.config.get("end_date")
+        end_dt = self._submitted_at_dt(end_date) if end_date else None
+        if bookmark_dt and end_dt and bookmark_dt >= end_dt:
+            return
         next_page_token: Any = None
         finished = False
         decorated_request = self.request_decorator(self._request)
@@ -733,10 +737,14 @@ class FormSubmissionsStream(hubspotV1PagingStream):
 
             for row in parsed_response:
                 submitted_at = row.get(self.replication_key)
-                if bookmark_dt is not None and submitted_at is not None:
-                    # Exclusive cutoff (same idea as occurredAfter): do not re-emit
-                    # the last bookmark row, and stop paging (newest-first).
-                    if self._submitted_at_dt(submitted_at) <= bookmark_dt:
+                if end_dt and submitted_at is None:
+                    continue
+                if submitted_at is not None and (bookmark_dt or end_dt):
+                    submitted_dt = self._submitted_at_dt(submitted_at)
+                    # Newest first: skip newer rows, but only stop at the bookmark.
+                    if end_dt and submitted_dt > end_dt:
+                        continue
+                    if bookmark_dt and submitted_dt <= bookmark_dt:
                         return
                 yield row
 
@@ -1141,6 +1149,11 @@ class ArchivedStream(hubspotV3Stream):
 
     visible_in_catalog = False
 
+    @cached_property
+    def archive_end_date(self):
+        end_date = self.config.get("end_date")
+        return parse(end_date) if end_date else None
+
     def post_process(self, row, context):
         canonical_id = row.pop("id", None)
         row = super().post_process(row, context)
@@ -1150,11 +1163,20 @@ class ArchivedStream(hubspotV3Stream):
             row["id"] = str(canonical_id)
         # add archived value to _hg_archived
         row["_hg_archived"] = True
-        rep_key = self.get_starting_timestamp(context)
-        if rep_key:
-            rep_key = rep_key.replace(tzinfo=pytz.utc)
-            if row['archivedAt'] > rep_key:
-                return row
+        bookmark = self.get_starting_timestamp(context)
+        if not bookmark and not self.archive_end_date:
+            return row
+
+        archived_at = row.get("archivedAt")
+        if archived_at is None:
+            return None
+        if archived_at.tzinfo is None:
+            archived_at = archived_at.replace(tzinfo=pytz.UTC)
+        if self.archive_end_date and archived_at > self.archive_end_date:
+            return None
+        if bookmark and bookmark.tzinfo is None:
+            bookmark = bookmark.replace(tzinfo=pytz.UTC)
+        if bookmark and archived_at <= bookmark:
             return None
         return row
     
