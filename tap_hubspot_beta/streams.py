@@ -34,6 +34,24 @@ from hotglue_singer_sdk.helpers._state import (
 )
 import calendar
 
+
+def _parse_end_date(config) -> Optional[datetime]:
+    end_date = config.get("end_date")
+    return parse(end_date) if end_date else None
+
+
+def _normalize_timestamp(value) -> Optional[datetime]:
+    """Make record timestamps timezone-aware for comparison."""
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        # The base client's millisecond fallback returns naive UTC datetimes.
+        return value if value.tzinfo is not None else value.replace(tzinfo=pytz.UTC)
+    if isinstance(value, str) and not value.isdigit():
+        return parse(value)
+    return datetime.fromtimestamp(int(value) / 1000, tz=pytz.UTC)
+
+
 class AccountStream(hubspotV1Stream):
     """Account Stream"""
 
@@ -701,23 +719,17 @@ class FormSubmissionsStream(hubspotV1PagingStream):
             return
         super().sync(context)
 
-    def _submitted_at_dt(self, value):
-        """Normalize API ms timestamps and datetimes for bookmark comparison."""
-        if isinstance(value, datetime):
-            dt = value
-        else:
-            try:
-                dt = parse(value)
-            except Exception:
-                dt = datetime.fromtimestamp(int(value) / 1000, tz=pytz.UTC)
-        if getattr(dt, "tzinfo", None) is not None:
-            return dt.astimezone(pytz.UTC).replace(tzinfo=None)
-        return dt
-
     def request_records(self, context: Optional[dict]) -> Iterable[dict]:
-        """Client-side submittedAt: results are newest-first, stop at bookmark."""
+        """Keep submissions after the bookmark and through the inclusive end date."""
         bookmark = self.get_starting_timestamp(context)
-        bookmark_dt = self._submitted_at_dt(bookmark) if bookmark else None
+        end_date = _parse_end_date(self.config)
+        if bookmark and end_date and bookmark >= end_date:
+            self.logger.info(
+                "Skipping submissions for form %s because the starting timestamp %s "
+                "is at or after end_date %s.",
+                (context or {}).get("form_id"), bookmark, end_date,
+            )
+            return
         next_page_token: Any = None
         finished = False
         decorated_request = self.request_decorator(self._request)
@@ -733,10 +745,14 @@ class FormSubmissionsStream(hubspotV1PagingStream):
 
             for row in parsed_response:
                 submitted_at = row.get(self.replication_key)
-                if bookmark_dt is not None and submitted_at is not None:
-                    # Exclusive cutoff (same idea as occurredAfter): do not re-emit
-                    # the last bookmark row, and stop paging (newest-first).
-                    if self._submitted_at_dt(submitted_at) <= bookmark_dt:
+                if end_date and submitted_at is None:
+                    continue
+                if submitted_at is not None and (bookmark or end_date):
+                    submitted_dt = _normalize_timestamp(submitted_at)
+                    # Newest first: skip newer rows, but only stop at the bookmark.
+                    if end_date and submitted_dt > end_date:
+                        continue
+                    if bookmark and submitted_dt <= bookmark:
                         return
                 yield row
 
@@ -1141,6 +1157,10 @@ class ArchivedStream(hubspotV3Stream):
 
     visible_in_catalog = False
 
+    @cached_property
+    def archive_end_date(self):
+        return _parse_end_date(self.config)
+
     def post_process(self, row, context):
         canonical_id = row.pop("id", None)
         row = super().post_process(row, context)
@@ -1150,11 +1170,14 @@ class ArchivedStream(hubspotV3Stream):
             row["id"] = str(canonical_id)
         # add archived value to _hg_archived
         row["_hg_archived"] = True
-        rep_key = self.get_starting_timestamp(context)
-        if rep_key:
-            rep_key = rep_key.replace(tzinfo=pytz.utc)
-            if row['archivedAt'] > rep_key:
-                return row
+        bookmark = self.get_starting_timestamp(context)
+        if not bookmark and not self.archive_end_date:
+            return row
+
+        archived_at = row["archivedAt"]
+        if self.archive_end_date and archived_at > self.archive_end_date:
+            return None
+        if bookmark and archived_at <= bookmark:
             return None
         return row
     

@@ -1,0 +1,150 @@
+{
+  "streams": [
+    {
+      "tap_stream_id": "forms",
+      "stream": "forms",
+      "key_properties": [
+        "id"
+      ],
+      "replication_method": "FULL_TABLE",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fieldGroups": {
+            "type": [
+              "array",
+              "string",
+              "null"
+            ]
+          },
+          "configuration": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "displayOptions": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "legalConsentOptions": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "formType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "archived": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "userId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "metadata": [
+        {
+          "breadcrumb": [],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        }
+      ]
+    },
+    {
+      "tap_stream_id": "form_submissions",
+      "stream": "form_submissions",
+      "key_properties": [
+        "conversionId"
+      ],
+      "replication_method": "INCREMENTAL",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "form_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "conversionId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pageUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "values": {
+            "type": [
+              "array",
+              "string",
+              "null"
+            ]
+          },
+          "submittedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "metadata": [
+        {
+          "breadcrumb": [],
+          "metadata": {
+            "inclusion": "available",
+            "selected": true
+          }
+        }
+      ],
+      "replication_key": "submittedAt"
+    }
+  ]
+}

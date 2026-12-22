@@ -1,0 +1,12 @@
+{
+  "client_id": "test",
+  "client_secret": "",
+  "redirect_uri": "",
+  "refresh_token": "",
+  "access_token": "test",
+  "is_token_valid": true,
+  "discover_custom_objects": false,
+  "use_legacy_streams": false,
+  "start_date": "2026-10-20T00:00:00Z",
+  "end_date": "2026-10-20T15:42:14.138Z"
+}
